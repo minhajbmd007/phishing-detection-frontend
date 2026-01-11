@@ -29,7 +29,7 @@ async function checkPhishing() {
 
     try {
         const response = await fetch(
-            "https://phishing-detection-backend-hzj0.onrender.com/predict",
+            "https://phishing-detection-backend-hzi0.onrender.com/predict",
             {
                 method: "POST",
                 headers: {
