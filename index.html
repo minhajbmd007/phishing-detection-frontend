@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>Realtime Phishing Detection</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- SEO / Academic polish -->
+    <meta name="description" content="AI-powered realtime phishing detection using machine learning, live URL analysis, and brand intelligence." />
+
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+<!-- =========================
+     TOP NAV / HEADER
+========================= -->
+<header class="topbar">
+    <div class="brand">
+        <span class="logo">🔐</span>
+        <span class="title">Realtime Phishing Detection</span>
+    </div>
+    <div class="subtitle">
+        AI-powered URL & Message Security Analysis
+    </div>
+</header>
+
+<!-- =========================
+     MAIN CONTAINER
+========================= -->
+<main class="container">
+
+    <!-- =========================
+         SCAN INPUT CARD
+    ========================= -->
+    <section class="card scan-card">
+        <h2>Analyze URL</h2>
+
+        <label for="url">Website URL</label>
+        <input
+            type="url"
+            id="url"
+            placeholder="https://example.com"
+            autocomplete="off"
+            spellcheck="false"
+        />
+
+        <label for="text">Message / Email Content (optional)</label>
+        <textarea
+            id="text"
+            rows="4"
+            placeholder="Paste email, SMS, or message content here"
+        ></textarea>
+
+        <button onclick="checkPhishing()" class="analyze-btn">
+            Analyze
+        </button>
+
+        <p class="hint">
+            The system evaluates machine learning signals, live webpage behavior,
+            and brand impersonation indicators.
+        </p>
+    </section>
+
+    <!-- =========================
+         RESULT SUMMARY
+    ========================= -->
+    <section class="card result-card hidden" id="result-card">
+
+        <div class="result-header">
+            <h2>Scan Result</h2>
+            <span id="decision-badge" class="badge">—</span>
+        </div>
+
+        <div class="risk-summary">
+            <div class="risk-score">
+                <span class="label">Final Risk Score</span>
+                <span id="final-risk">0.00</span>
+            </div>
+
+            <div class="risk-level">
+                <span class="label">Risk Level</span>
+                <span id="risk-level">—</span>
+            </div>
+        </div>
+
+        <div class="risk-bar">
+            <div id="risk-fill"></div>
+        </div>
+
+    </section>
+
+    <!-- =========================
+         DETAILED ANALYSIS
+    ========================= -->
+    <section class="card details-card hidden" id="details-card">
+        <h3>Detailed Analysis</h3>
+        <pre id="explanation">
+Waiting for analysis…
+        </pre>
+    </section>
+
+</main>
+
+<!-- =========================
+     FOOTER
+========================= -->
+<footer class="footer">
+    <p>
+        UI inspired by industry cybersecurity platforms.
+        Detection logic, models, and implementation are original.
+    </p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
