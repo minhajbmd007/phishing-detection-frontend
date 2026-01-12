@@ -17,7 +17,6 @@ async function checkPhishing() {
         return;
     }
 
-    // UI elements
     const resultCard = document.getElementById("result-card");
     const detailsCard = document.getElementById("details-card");
     const decisionBadge = document.getElementById("decision-badge");
@@ -26,9 +25,7 @@ async function checkPhishing() {
     const riskFill = document.getElementById("risk-fill");
     const explanationEl = document.getElementById("explanation");
 
-    // -----------------------------
-    // RESET + SCANNING STATE
-    // -----------------------------
+    // Reset + scanning state
     resultCard.classList.remove("hidden");
     detailsCard.classList.add("hidden");
 
@@ -59,9 +56,7 @@ async function checkPhishing() {
         }
 
         const data = await response.json();
-
-        // Artificial delay for premium UX
-        setTimeout(() => renderResult(data), 700);
+        setTimeout(() => renderResult(data), 600);
 
     } catch (error) {
         console.error(error);
@@ -88,76 +83,113 @@ function renderResult(data) {
     const decision = data.decision;
     const explanation = data.explanation;
 
-    // -----------------------------
-    // DECISION BADGE
-    // -----------------------------
     decisionBadge.className = "badge";
     decisionBadge.textContent = decision;
 
-    if (decision === "PHISHING") {
-        decisionBadge.classList.add("phishing");
-    } else {
-        decisionBadge.classList.add("legitimate");
-    }
+    decisionBadge.classList.add(
+        decision === "PHISHING" ? "phishing" : "legitimate"
+    );
 
-    // -----------------------------
-    // RISK SCORE
-    // -----------------------------
     const riskScore = explanation.final_risk;
-    const riskLevel = explanation.risk_level;
-
     finalRiskEl.textContent = riskScore.toFixed(2);
-    riskLevelEl.textContent = riskLevel;
+    riskLevelEl.textContent = explanation.risk_level;
 
-    // -----------------------------
-    // RISK BAR
-    // -----------------------------
     const riskPercent = Math.min(riskScore * 100, 100);
     riskFill.style.width = riskPercent + "%";
 
-    if (riskScore >= 0.75) {
-        riskFill.style.backgroundColor = "#ff3b3b";
-    } else if (riskScore >= 0.4) {
-        riskFill.style.backgroundColor = "#f9ab00";
-    } else {
-        riskFill.style.backgroundColor = "#00ff88";
-    }
+    riskFill.style.backgroundColor =
+        riskScore >= 0.75 ? "#ff3b3b" :
+        riskScore >= 0.4 ? "#f9ab00" :
+        "#00ff88";
 
-    // -----------------------------
-    // DETAILS
-    // -----------------------------
     detailsCard.classList.remove("hidden");
     explanationEl.textContent = JSON.stringify(explanation, null, 2);
 }
 
 /* =========================================================
-   HERO SLIDER (FEATURE EXPLAINER)
+   HERO SLIDER (AUTO + HOVER + SWIPE)
 ========================================================= */
 
 let currentSlide = 0;
+let sliderInterval = null;
+const SLIDE_DURATION = 3000;
 
 function initHeroSlider() {
     const slides = document.querySelectorAll(".slide");
     const dots = document.querySelectorAll(".dot");
+    const slider = document.querySelector(".hero-slider");
 
-    if (slides.length === 0) return;
+    const images = [
+        "Components/slide1.png",
+        "Components/slide2.png",
+        "Components/slide3.png"
+    ];
+
+    if (!slides.length) return;
+
+    // Apply background images + overlay
+    slides.forEach((slide, i) => {
+        slide.style.backgroundImage = `url('${images[i]}')`;
+        slide.innerHTML = `<div class="slide-overlay">${slide.innerHTML}</div>`;
+    });
 
     function showSlide(index) {
-        slides.forEach((slide, i) => {
-            slide.classList.toggle("active", i === index);
-        });
-
-        dots.forEach((dot, i) => {
-            dot.classList.toggle("active", i === index);
-        });
+        currentSlide = index;
+        slides.forEach((s, i) => s.classList.toggle("active", i === index));
+        dots.forEach((d, i) => d.classList.toggle("active", i === index));
     }
 
-    showSlide(currentSlide);
+    function startAutoSlide() {
+        stopAutoSlide();
+        sliderInterval = setInterval(() => {
+            showSlide((currentSlide + 1) % slides.length);
+        }, SLIDE_DURATION);
+    }
 
-    setInterval(() => {
-        currentSlide = (currentSlide + 1) % slides.length;
-        showSlide(currentSlide);
-    }, 4200);
+    function stopAutoSlide() {
+        if (sliderInterval) {
+            clearInterval(sliderInterval);
+            sliderInterval = null;
+        }
+    }
+
+    /* -------- Dot hover (desktop) -------- */
+    dots.forEach((dot, index) => {
+        dot.addEventListener("mouseenter", () => {
+            showSlide(index);
+            startAutoSlide();
+        });
+    });
+
+    /* -------- Swipe support (mobile) -------- */
+    let startX = 0;
+    let endX = 0;
+    const SWIPE_THRESHOLD = 50;
+
+    slider.addEventListener("touchstart", e => {
+        startX = e.touches[0].clientX;
+    });
+
+    slider.addEventListener("touchmove", e => {
+        endX = e.touches[0].clientX;
+    });
+
+    slider.addEventListener("touchend", () => {
+        const diff = startX - endX;
+        if (Math.abs(diff) > SWIPE_THRESHOLD) {
+            showSlide(
+                diff > 0
+                    ? (currentSlide + 1) % slides.length
+                    : (currentSlide - 1 + slides.length) % slides.length
+            );
+            startAutoSlide();
+        }
+        startX = endX = 0;
+    });
+
+    // Init
+    showSlide(0);
+    startAutoSlide();
 }
 
 /* =========================================================

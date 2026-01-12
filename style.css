@@ -42,12 +42,12 @@ body {
     gap: 18px;
 }
 
-/* Logo image */
+/* Logo */
 .logo-img {
     width: 52px;
     height: 52px;
     object-fit: contain;
-    filter: drop-shadow(0 0 10px rgba(255, 165, 0, 0.25));
+    filter: drop-shadow(0 0 12px rgba(255, 165, 0, 0.25));
 }
 
 /* Brand text */
@@ -64,68 +64,93 @@ body {
 }
 
 /* ===============================
-   HERO SLIDER
+   HERO SLIDER (IMAGE BASED)
 ================================ */
 .hero-slider {
     position: relative;
-    padding: 80px 20px 60px;
-    border-bottom: 1px solid #1f1f1f;
+    height: 420px;
     overflow: hidden;
+    border-bottom: 1px solid #1f1f1f;
+
+    /* ✅ Mobile swipe optimization */
+    touch-action: pan-y;
 }
 
 .slider-track {
-    max-width: 900px;
-    margin: 0 auto;
     position: relative;
+    height: 100%;
 }
 
+/* Individual slide */
 .slide {
-    opacity: 0;
-    transform: translateX(40px);
-    transition: all 0.6s ease;
     position: absolute;
-    width: 100%;
-    text-align: center;
+    inset: 0;
+    opacity: 0;
+    transform: scale(1.05);
+    transition: opacity 0.8s ease, transform 1s ease;
+    background-size: cover;
+    background-position: center;
 }
 
 .slide.active {
     opacity: 1;
-    transform: translateX(0);
-    position: relative;
+    transform: scale(1);
+    z-index: 1;
 }
 
-.slide h2 {
-    font-size: 28px;
+/* Dark overlay for readability */
+.slide-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        rgba(0, 0, 0, 0.65),
+        rgba(0, 0, 0, 0.85)
+    );
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 20px;
+}
+
+/* Slide text */
+.slide-overlay h2 {
+    font-size: 32px;
     letter-spacing: 2px;
     margin-bottom: 14px;
 }
 
-.slide p {
+.slide-overlay p {
     font-size: 15px;
-    color: #b3b3b3;
-    max-width: 700px;
-    margin: 0 auto;
+    color: #d0d0d0;
+    max-width: 720px;
 }
 
 /* Slider dots */
 .slider-dots {
+    position: absolute;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%);
     display: flex;
-    justify-content: center;
-    gap: 10px;
-    margin-top: 26px;
+    gap: 12px;
+    z-index: 10;
 }
 
 .dot {
     width: 10px;
     height: 10px;
     border-radius: 50%;
-    background-color: #333;
+    background-color: #444;
     transition: background-color 0.3s ease;
+    cursor: pointer;
 }
 
 .dot.active {
     background-color: #ffffff;
 }
+
 
 /* ===============================
    MAIN CONTAINER
@@ -159,9 +184,9 @@ body {
     }
 }
 
-/* Glow hover effect */
+/* Glow hover */
 .glow-on-hover:hover {
-    box-shadow: 0 0 24px rgba(255, 255, 255, 0.08);
+    box-shadow: 0 0 28px rgba(255, 255, 255, 0.08);
 }
 
 /* ===============================
@@ -233,15 +258,6 @@ textarea:focus {
     color: #ffffff;
     border: 1px solid #ffffff;
     transform: translateY(-3px);
-}
-
-/* ===============================
-   HINT TEXT
-================================ */
-.hint {
-    margin-top: 14px;
-    font-size: 12px;
-    color: #777777;
 }
 
 /* ===============================
@@ -350,11 +366,6 @@ pre {
     font-size: 14px;
     color: #b3b3b3;
     margin-bottom: 14px;
-}
-
-.tech-stack {
-    margin-top: 16px;
-    color: #ffffff;
 }
 
 /* ===============================
