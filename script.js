@@ -1,9 +1,10 @@
 /* =========================================================
-   DEADLINK — Frontend Controller (Enhanced v4 + History + Explainability)
+   DEADLINK — Frontend Controller (Enhanced v5 + Power Tools)
 ========================================================= */
 
 const scanHistory = [];
 const MAX_HISTORY = 5;
+let lastResult = null;
 
 /* -------------------------------
    PHISHING CHECK
@@ -13,12 +14,18 @@ async function checkPhishing() {
     const textInput = document.getElementById("text");
     const btn = document.querySelector(".analyze-btn");
 
-    const url = urlInput.value.trim();
+    let url = urlInput.value.trim();
     const text = textInput ? textInput.value.trim() : "";
 
     if (!url) {
         urlInput.focus();
         return;
+    }
+
+    // Auto-normalize URL
+    if (!/^https?:\/\//i.test(url)) {
+        url = "https://" + url;
+        urlInput.value = url;
     }
 
     const resultCard = document.getElementById("result-card");
@@ -40,8 +47,10 @@ async function checkPhishing() {
     decisionBadge.textContent = "SCANNING";
 
     finalRiskEl.textContent = "0.00";
-    riskLevelEl.textContent = "—";
+    finalRiskEl.title =
+        "Computed from URL structure, brand impersonation signals, and live webpage behavior.";
 
+    riskLevelEl.textContent = "—";
     riskFill.style.width = "0%";
     riskFill.style.backgroundColor = "#ffffff";
 
@@ -71,16 +80,16 @@ async function checkPhishing() {
                 timestamp: new Date()
             });
 
+            lastResult = data;
+
             btn.disabled = false;
             btn.textContent = "ANALYZE THREAT";
         }, 600);
 
     } catch (error) {
         console.error(error);
-
         decisionBadge.className = "badge phishing";
         decisionBadge.textContent = "ERROR";
-
         btn.disabled = false;
         btn.textContent = "ANALYZE THREAT";
     }
@@ -251,7 +260,6 @@ const SLIDE_DURATION = 3200;
 function initHeroSlider() {
     const slides = document.querySelectorAll(".slide");
     const dots = document.querySelectorAll(".dot");
-    const slider = document.querySelector(".hero-slider");
 
     if (!slides.length) return;
 
@@ -290,4 +298,42 @@ document.addEventListener("DOMContentLoaded", () => {
     initHeroSlider();
     renderHistory();
     setupExplainToggles();
+
+    // Enter key triggers scan (except in textarea)
+    document.addEventListener("keydown", e => {
+        if (e.key === "Enter" && document.activeElement.id !== "text") {
+            checkPhishing();
+        }
+    });
+
+    // Copy result
+    const copyBtn = document.getElementById("copy-btn");
+    if (copyBtn) {
+        copyBtn.onclick = () => {
+            if (!lastResult) return;
+            navigator.clipboard.writeText(JSON.stringify(lastResult, null, 2));
+        };
+    }
+
+    // Export PDF (simple text-based)
+    const pdfBtn = document.getElementById("pdf-btn");
+    if (pdfBtn) {
+        pdfBtn.onclick = () => {
+            if (!lastResult) return;
+
+            const text =
+                `DEADLINK REPORT\n\n` +
+                `URL: ${document.getElementById("url").value}\n` +
+                `Decision: ${lastResult.decision}\n` +
+                `Risk Score: ${lastResult.explanation.final_risk}\n` +
+                `Risk Level: ${lastResult.explanation.risk_level}\n\n` +
+                JSON.stringify(lastResult.explanation, null, 2);
+
+            const blob = new Blob([text], { type: "application/pdf" });
+            const a = document.createElement("a");
+            a.href = URL.createObjectURL(blob);
+            a.download = "deadlink-report.pdf";
+            a.click();
+        };
+    }
 });

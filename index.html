@@ -15,17 +15,9 @@
 
 <body>
 
-<!-- =========================
-     HEADER
-========================= -->
 <header class="topbar glass">
     <div class="brand">
-        <img
-            src="Components/DeadLinklogo.png"
-            alt="DeadLink Logo"
-            class="logo-img"
-        />
-
+        <img src="Components/DeadLinklogo.png" alt="DeadLink Logo" class="logo-img" />
         <div class="brand-text">
             <h1 class="brand-title">DEADLINK</h1>
             <p class="tagline">Kill phishing before it clicks.</p>
@@ -33,43 +25,28 @@
     </div>
 </header>
 
-<!-- =========================
-     HERO / FEATURE SLIDER
-========================= -->
 <section class="hero-slider parallax">
-
     <div class="slider-track">
-
         <div class="slide active" data-depth="0.15" style="background-image: url('Components/slide1.png');">
             <div class="slide-overlay">
                 <h2>Real-Time Threat Detection</h2>
-                <p>
-                    Instantly analyze URLs and messages using machine learning
-                    and live web intelligence.
-                </p>
+                <p>Instantly analyze URLs and messages using machine learning and live web intelligence.</p>
             </div>
         </div>
 
         <div class="slide" data-depth="0.15" style="background-image: url('Components/slide2.png');">
             <div class="slide-overlay">
                 <h2>Brand Impersonation Defense</h2>
-                <p>
-                    Detect fake domains impersonating trusted brands such as
-                    Google, banks, and e-commerce platforms.
-                </p>
+                <p>Detect fake domains impersonating trusted brands such as Google, banks, and e-commerce platforms.</p>
             </div>
         </div>
 
         <div class="slide" data-depth="0.15" style="background-image: url('Components/slide3.png');">
             <div class="slide-overlay">
                 <h2>Live Webpage Behavior Analysis</h2>
-                <p>
-                    Inspect login forms, scripts, redirects, and suspicious
-                    webpage behavior in real time.
-                </p>
+                <p>Inspect login forms, scripts, redirects, and suspicious webpage behavior in real time.</p>
             </div>
         </div>
-
     </div>
 
     <div class="slider-dots">
@@ -77,17 +54,10 @@
         <span class="dot"></span>
         <span class="dot"></span>
     </div>
-
 </section>
 
-<!-- =========================
-     MAIN CONTAINER
-========================= -->
 <main class="container fade-in" id="scan">
 
-    <!-- =========================
-         THREAT SCAN CARD
-    ========================= -->
     <section class="card glass scan-card glow-on-hover">
         <h2>Threat Scan</h2>
 
@@ -95,7 +65,7 @@
         <input
             type="url"
             id="url"
-            placeholder="https://suspicious-site.com"
+            placeholder="example.com"
             autocomplete="off"
             spellcheck="false"
             class="glow-field"
@@ -119,9 +89,6 @@
         </p>
     </section>
 
-    <!-- =========================
-         SCAN HISTORY
-    ========================= -->
     <section class="card glass history-card">
         <h3>Recent Scans</h3>
         <ul id="history-list" class="history-list">
@@ -129,11 +96,7 @@
         </ul>
     </section>
 
-    <!-- =========================
-         RESULT SUMMARY
-    ========================= -->
     <section class="card glass result-card hidden fade-in" id="result-card">
-
         <div class="result-header">
             <h2>Scan Result</h2>
             <span id="decision-badge" class="badge">—</span>
@@ -142,7 +105,10 @@
         <div class="risk-summary">
             <div class="risk-score">
                 <span class="label">Final Risk Score</span>
-                <span id="final-risk">0.00</span>
+                <span
+                    id="final-risk"
+                    title="Computed from URL structure, brand impersonation signals, and live webpage behavior."
+                >0.00</span>
             </div>
 
             <div class="risk-level">
@@ -155,42 +121,41 @@
             <div id="risk-fill"></div>
         </div>
 
+        <!-- Power tools -->
+        <div class="result-actions">
+            <button id="copy-btn" class="mini-btn">Copy Result</button>
+            <button id="pdf-btn" class="mini-btn">Export PDF</button>
+        </div>
     </section>
 
-    <!-- =========================
-     DETAILED ANALYSIS (EXPLAINABLE)
-========================= -->
-<section class="card glass details-card hidden fade-in" id="details-card">
-    <h3>Threat Intelligence Breakdown</h3>
+    <!-- Explainable Analysis -->
+    <section class="card glass details-card hidden fade-in" id="details-card">
+        <h3>Threat Intelligence Breakdown</h3>
 
-    <div class="explain-group">
-        <button class="explain-toggle">URL Features</button>
-        <div class="explain-body" id="explain-url"></div>
-    </div>
+        <div class="explain-group">
+            <button class="explain-toggle">URL Features</button>
+            <div class="explain-body" id="explain-url"></div>
+        </div>
 
-    <div class="explain-group">
-        <button class="explain-toggle">Brand Impersonation</button>
-        <div class="explain-body" id="explain-brand"></div>
-    </div>
+        <div class="explain-group">
+            <button class="explain-toggle">Brand Impersonation</button>
+            <div class="explain-body" id="explain-brand"></div>
+        </div>
 
-    <div class="explain-group">
-        <button class="explain-toggle">Page Behavior</button>
-        <div class="explain-body" id="explain-page"></div>
-    </div>
+        <div class="explain-group">
+            <button class="explain-toggle">Page Behavior</button>
+            <div class="explain-body" id="explain-page"></div>
+        </div>
 
-    <div class="explain-group">
-        <button class="explain-toggle">Final Verdict Logic</button>
-        <div class="explain-body" id="explain-final"></div>
-    </div>
-</section>
+        <div class="explain-group">
+            <button class="explain-toggle">Final Verdict Logic</button>
+            <div class="explain-body" id="explain-final"></div>
+        </div>
+    </section>
 
 </main>
 
-<!-- =========================
-     ABOUT SECTION
-========================= -->
 <section class="about-section fade-in" id="about">
-
     <div class="about-card glass">
         <h2>About DEADLINK</h2>
 
@@ -210,13 +175,10 @@
             JavaScript, HTML, CSS, and cloud deployment.
         </p>
     </div>
-
 </section>
 
 <footer class="footer glass">
-    <p>
-        DEADLINK © 2026 · Educational Cybersecurity Project · No data is stored
-    </p>
+    <p>DEADLINK © 2026 · Educational Cybersecurity Project · No data is stored</p>
 </footer>
 
 <script src="script.js"></script>
