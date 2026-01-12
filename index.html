@@ -18,7 +18,7 @@
 <!-- =========================
      HEADER
 ========================= -->
-<header class="topbar">
+<header class="topbar glass">
     <div class="brand">
         <img
             src="Components/DeadLinklogo.png"
@@ -36,12 +36,11 @@
 <!-- =========================
      HERO / FEATURE SLIDER
 ========================= -->
-<section class="hero-slider">
+<section class="hero-slider parallax">
 
     <div class="slider-track">
 
-        <!-- SLIDE 1 -->
-        <div class="slide active" style="background-image: url('Components/slide1.png');">
+        <div class="slide active" data-depth="0.15" style="background-image: url('Components/slide1.png');">
             <div class="slide-overlay">
                 <h2>Real-Time Threat Detection</h2>
                 <p>
@@ -51,8 +50,7 @@
             </div>
         </div>
 
-        <!-- SLIDE 2 -->
-        <div class="slide" style="background-image: url('Components/slide2.png');">
+        <div class="slide" data-depth="0.15" style="background-image: url('Components/slide2.png');">
             <div class="slide-overlay">
                 <h2>Brand Impersonation Defense</h2>
                 <p>
@@ -62,8 +60,7 @@
             </div>
         </div>
 
-        <!-- SLIDE 3 -->
-        <div class="slide" style="background-image: url('Components/slide3.png');">
+        <div class="slide" data-depth="0.15" style="background-image: url('Components/slide3.png');">
             <div class="slide-overlay">
                 <h2>Live Webpage Behavior Analysis</h2>
                 <p>
@@ -75,7 +72,6 @@
 
     </div>
 
-    <!-- SLIDER DOTS -->
     <div class="slider-dots">
         <span class="dot active"></span>
         <span class="dot"></span>
@@ -92,7 +88,7 @@
     <!-- =========================
          THREAT SCAN CARD
     ========================= -->
-    <section class="card scan-card glow-on-hover">
+    <section class="card glass scan-card glow-on-hover">
         <h2>Threat Scan</h2>
 
         <label for="url">Target URL</label>
@@ -102,6 +98,7 @@
             placeholder="https://suspicious-site.com"
             autocomplete="off"
             spellcheck="false"
+            class="glow-field"
         />
 
         <label for="text">Message / Email Content (optional)</label>
@@ -109,9 +106,10 @@
             id="text"
             rows="4"
             placeholder="Paste email, SMS, or message content here"
+            class="glow-field"
         ></textarea>
 
-        <button onclick="checkPhishing()" class="analyze-btn">
+        <button onclick="checkPhishing()" class="analyze-btn gradient-btn">
             ANALYZE THREAT
         </button>
 
@@ -122,9 +120,19 @@
     </section>
 
     <!-- =========================
+         SCAN HISTORY
+    ========================= -->
+    <section class="card glass history-card">
+        <h3>Recent Scans</h3>
+        <ul id="history-list" class="history-list">
+            <li class="empty">No scans yet</li>
+        </ul>
+    </section>
+
+    <!-- =========================
          RESULT SUMMARY
     ========================= -->
-    <section class="card result-card hidden fade-in" id="result-card">
+    <section class="card glass result-card hidden fade-in" id="result-card">
 
         <div class="result-header">
             <h2>Scan Result</h2>
@@ -150,14 +158,31 @@
     </section>
 
     <!-- =========================
-         DETAILED ANALYSIS
-    ========================= -->
-    <section class="card details-card hidden fade-in" id="details-card">
-        <h3>Threat Intelligence Breakdown</h3>
-        <pre id="explanation">
-Waiting for analysis…
-        </pre>
-    </section>
+     DETAILED ANALYSIS (EXPLAINABLE)
+========================= -->
+<section class="card glass details-card hidden fade-in" id="details-card">
+    <h3>Threat Intelligence Breakdown</h3>
+
+    <div class="explain-group">
+        <button class="explain-toggle">URL Features</button>
+        <div class="explain-body" id="explain-url"></div>
+    </div>
+
+    <div class="explain-group">
+        <button class="explain-toggle">Brand Impersonation</button>
+        <div class="explain-body" id="explain-brand"></div>
+    </div>
+
+    <div class="explain-group">
+        <button class="explain-toggle">Page Behavior</button>
+        <div class="explain-body" id="explain-page"></div>
+    </div>
+
+    <div class="explain-group">
+        <button class="explain-toggle">Final Verdict Logic</button>
+        <div class="explain-body" id="explain-final"></div>
+    </div>
+</section>
 
 </main>
 
@@ -166,7 +191,7 @@ Waiting for analysis…
 ========================= -->
 <section class="about-section fade-in" id="about">
 
-    <div class="about-card">
+    <div class="about-card glass">
         <h2>About DEADLINK</h2>
 
         <p>
@@ -188,10 +213,7 @@ Waiting for analysis…
 
 </section>
 
-<!-- =========================
-     FOOTER
-========================= -->
-<footer class="footer">
+<footer class="footer glass">
     <p>
         DEADLINK © 2026 · Educational Cybersecurity Project · No data is stored
     </p>

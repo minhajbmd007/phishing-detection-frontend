@@ -1,6 +1,9 @@
 /* =========================================================
-   DEADLINK — Frontend Controller
+   DEADLINK — Frontend Controller (Enhanced v4 + History + Explainability)
 ========================================================= */
+
+const scanHistory = [];
+const MAX_HISTORY = 5;
 
 /* -------------------------------
    PHISHING CHECK
@@ -8,6 +11,7 @@
 async function checkPhishing() {
     const urlInput = document.getElementById("url");
     const textInput = document.getElementById("text");
+    const btn = document.querySelector(".analyze-btn");
 
     const url = urlInput.value.trim();
     const text = textInput ? textInput.value.trim() : "";
@@ -23,7 +27,10 @@ async function checkPhishing() {
     const finalRiskEl = document.getElementById("final-risk");
     const riskLevelEl = document.getElementById("risk-level");
     const riskFill = document.getElementById("risk-fill");
-    const explanationEl = document.getElementById("explanation");
+
+    // Lock UI
+    btn.disabled = true;
+    btn.textContent = "SCANNING…";
 
     // Reset + scanning state
     resultCard.classList.remove("hidden");
@@ -32,14 +39,11 @@ async function checkPhishing() {
     decisionBadge.className = "badge scanning";
     decisionBadge.textContent = "SCANNING";
 
-    finalRiskEl.textContent = "—";
+    finalRiskEl.textContent = "0.00";
     riskLevelEl.textContent = "—";
 
     riskFill.style.width = "0%";
     riskFill.style.backgroundColor = "#ffffff";
-
-    explanationEl.textContent =
-        "Analyzing URL structure, live webpage behavior, and brand impersonation signals…";
 
     try {
         const response = await fetch(
@@ -56,7 +60,20 @@ async function checkPhishing() {
         }
 
         const data = await response.json();
-        setTimeout(() => renderResult(data), 600);
+
+        setTimeout(() => {
+            renderResult(data);
+
+            addToHistory({
+                url,
+                decision: data.decision,
+                explanation: data.explanation,
+                timestamp: new Date()
+            });
+
+            btn.disabled = false;
+            btn.textContent = "ANALYZE THREAT";
+        }, 600);
 
     } catch (error) {
         console.error(error);
@@ -64,9 +81,26 @@ async function checkPhishing() {
         decisionBadge.className = "badge phishing";
         decisionBadge.textContent = "ERROR";
 
-        explanationEl.textContent =
-            "Unable to reach the backend.\nThe server may be starting up.\nPlease retry in a few seconds.";
+        btn.disabled = false;
+        btn.textContent = "ANALYZE THREAT";
     }
+}
+
+/* -------------------------------
+   ANIMATIONS
+-------------------------------- */
+function animateNumber(el, to, duration = 700) {
+    const start = 0;
+    const startTime = performance.now();
+
+    function tick(now) {
+        const progress = Math.min((now - startTime) / duration, 1);
+        const value = start + (to - start) * progress;
+        el.textContent = value.toFixed(2);
+        if (progress < 1) requestAnimationFrame(tick);
+    }
+
+    requestAnimationFrame(tick);
 }
 
 /* -------------------------------
@@ -78,24 +112,25 @@ function renderResult(data) {
     const riskLevelEl = document.getElementById("risk-level");
     const riskFill = document.getElementById("risk-fill");
     const detailsCard = document.getElementById("details-card");
-    const explanationEl = document.getElementById("explanation");
+    const resultCard = document.getElementById("result-card");
 
     const decision = data.decision;
     const explanation = data.explanation;
 
     decisionBadge.className = "badge";
     decisionBadge.textContent = decision;
-
     decisionBadge.classList.add(
         decision === "PHISHING" ? "phishing" : "legitimate"
     );
 
     const riskScore = explanation.final_risk;
-    finalRiskEl.textContent = riskScore.toFixed(2);
+    animateNumber(finalRiskEl, riskScore);
     riskLevelEl.textContent = explanation.risk_level;
 
     const riskPercent = Math.min(riskScore * 100, 100);
-    riskFill.style.width = riskPercent + "%";
+    requestAnimationFrame(() => {
+        riskFill.style.width = riskPercent + "%";
+    });
 
     riskFill.style.backgroundColor =
         riskScore >= 0.75 ? "#ff3b3b" :
@@ -103,35 +138,122 @@ function renderResult(data) {
         "#00ff88";
 
     detailsCard.classList.remove("hidden");
-    explanationEl.textContent = JSON.stringify(explanation, null, 2);
+    renderExplainability(explanation);
+
+    resultCard.scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+    });
+}
+
+/* -------------------------------
+   EXPLAINABILITY
+-------------------------------- */
+function renderExplainability(explanation) {
+    const urlBox = document.getElementById("explain-url");
+    const brandBox = document.getElementById("explain-brand");
+    const pageBox = document.getElementById("explain-page");
+    const finalBox = document.getElementById("explain-final");
+
+    urlBox.textContent = formatBlock(explanation.url_features);
+    brandBox.textContent = formatBlock(explanation.brand_signals);
+    pageBox.textContent = formatBlock(explanation.page_behavior);
+    finalBox.textContent = formatBlock({
+        risk_score: explanation.final_risk,
+        risk_level: explanation.risk_level,
+        decision_basis: explanation.decision_basis || "Aggregated ML + heuristic signals"
+    });
+}
+
+function formatBlock(obj) {
+    if (!obj) return "No data available.";
+    if (typeof obj === "string") return obj;
+    return Object.entries(obj)
+        .map(([k, v]) => `• ${k.replace(/_/g, " ")}: ${v}`)
+        .join("\n");
+}
+
+function setupExplainToggles() {
+    document.querySelectorAll(".explain-group").forEach(group => {
+        const btn = group.querySelector(".explain-toggle");
+        btn.onclick = () => group.classList.toggle("open");
+    });
+}
+
+/* -------------------------------
+   SCAN HISTORY
+-------------------------------- */
+function addToHistory(entry) {
+    scanHistory.unshift(entry);
+    if (scanHistory.length > MAX_HISTORY) scanHistory.pop();
+    renderHistory();
+}
+
+function renderHistory() {
+    const list = document.getElementById("history-list");
+    list.innerHTML = "";
+
+    if (scanHistory.length === 0) {
+        const li = document.createElement("li");
+        li.className = "empty";
+        li.textContent = "No scans yet";
+        list.appendChild(li);
+        return;
+    }
+
+    scanHistory.forEach((item, index) => {
+        const li = document.createElement("li");
+
+        const url = document.createElement("span");
+        url.className = "url";
+        url.textContent = item.url;
+
+        const meta = document.createElement("div");
+        meta.className = "meta";
+
+        const tag = document.createElement("span");
+        tag.className = "tag " + (item.decision === "PHISHING" ? "phishing" : "safe");
+        tag.textContent = item.decision === "PHISHING" ? "PHISHING" : "SAFE";
+
+        const time = document.createElement("span");
+        time.className = "time";
+        time.textContent = item.timestamp.toLocaleTimeString();
+
+        meta.appendChild(tag);
+        meta.appendChild(time);
+
+        li.appendChild(url);
+        li.appendChild(meta);
+        li.onclick = () => loadFromHistory(index);
+
+        list.appendChild(li);
+    });
+}
+
+function loadFromHistory(index) {
+    const item = scanHistory[index];
+    document.getElementById("url").value = item.url;
+
+    renderResult({
+        decision: item.decision,
+        explanation: item.explanation
+    });
 }
 
 /* =========================================================
-   HERO SLIDER (AUTO + HOVER + SWIPE)
+   HERO SLIDER
 ========================================================= */
 
 let currentSlide = 0;
 let sliderInterval = null;
-const SLIDE_DURATION = 3000;
+const SLIDE_DURATION = 3200;
 
 function initHeroSlider() {
     const slides = document.querySelectorAll(".slide");
     const dots = document.querySelectorAll(".dot");
     const slider = document.querySelector(".hero-slider");
 
-    const images = [
-        "Components/slide1.png",
-        "Components/slide2.png",
-        "Components/slide3.png"
-    ];
-
     if (!slides.length) return;
-
-    // Apply background images + overlay
-    slides.forEach((slide, i) => {
-        slide.style.backgroundImage = `url('${images[i]}')`;
-        slide.innerHTML = `<div class="slide-overlay">${slide.innerHTML}</div>`;
-    });
 
     function showSlide(index) {
         currentSlide = index;
@@ -147,13 +269,9 @@ function initHeroSlider() {
     }
 
     function stopAutoSlide() {
-        if (sliderInterval) {
-            clearInterval(sliderInterval);
-            sliderInterval = null;
-        }
+        if (sliderInterval) clearInterval(sliderInterval);
     }
 
-    /* -------- Dot hover (desktop) -------- */
     dots.forEach((dot, index) => {
         dot.addEventListener("mouseenter", () => {
             showSlide(index);
@@ -161,33 +279,6 @@ function initHeroSlider() {
         });
     });
 
-    /* -------- Swipe support (mobile) -------- */
-    let startX = 0;
-    let endX = 0;
-    const SWIPE_THRESHOLD = 50;
-
-    slider.addEventListener("touchstart", e => {
-        startX = e.touches[0].clientX;
-    });
-
-    slider.addEventListener("touchmove", e => {
-        endX = e.touches[0].clientX;
-    });
-
-    slider.addEventListener("touchend", () => {
-        const diff = startX - endX;
-        if (Math.abs(diff) > SWIPE_THRESHOLD) {
-            showSlide(
-                diff > 0
-                    ? (currentSlide + 1) % slides.length
-                    : (currentSlide - 1 + slides.length) % slides.length
-            );
-            startAutoSlide();
-        }
-        startX = endX = 0;
-    });
-
-    // Init
     showSlide(0);
     startAutoSlide();
 }
@@ -197,4 +288,6 @@ function initHeroSlider() {
 ========================================================= */
 document.addEventListener("DOMContentLoaded", () => {
     initHeroSlider();
+    renderHistory();
+    setupExplainToggles();
 });

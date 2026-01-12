@@ -1,4 +1,16 @@
 /* ===============================
+   THEME VARIABLES
+================================ */
+:root {
+    --accent: #ff9f1a;
+    --accent-soft: rgba(255, 159, 26, 0.18);
+    --bg-main: #000000;
+    --card-bg: rgba(13, 13, 13, 0.75);
+    --border-soft: rgba(255, 255, 255, 0.08);
+    --text-dim: #b3b3b3;
+}
+
+/* ===============================
    GLOBAL RESET & BASE
 ================================ */
 * {
@@ -9,29 +21,34 @@
 
 body {
     font-family: "Segoe UI", Roboto, Arial, sans-serif;
-    background-color: #000000;
+    background: radial-gradient(circle at 20% 20%, #0b0b0b, #000000 60%);
     color: #ffffff;
     line-height: 1.5;
     animation: fadeIn 0.8s ease-in-out;
 }
 
-/* Fade-in animation */
 @keyframes fadeIn {
-    from {
-        opacity: 0;
-        transform: translateY(12px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ===============================
+   GLASS SURFACES
+================================ */
+.glass {
+    background: var(--card-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--border-soft);
+    box-shadow:
+        0 20px 40px rgba(0,0,0,0.6),
+        inset 0 1px 0 rgba(255,255,255,0.04);
 }
 
 /* ===============================
    HEADER
 ================================ */
 .topbar {
-    background-color: #000000;
     padding: 22px 32px;
     border-bottom: 1px solid #1f1f1f;
 }
@@ -42,19 +59,18 @@ body {
     gap: 18px;
 }
 
-/* Logo */
 .logo-img {
     width: 52px;
     height: 52px;
     object-fit: contain;
-    filter: drop-shadow(0 0 12px rgba(255, 165, 0, 0.25));
+    filter: drop-shadow(0 0 14px var(--accent-soft));
 }
 
-/* Brand text */
 .brand-title {
     font-size: 22px;
     letter-spacing: 3px;
     font-weight: 800;
+    color: var(--accent);
 }
 
 .tagline {
@@ -64,16 +80,13 @@ body {
 }
 
 /* ===============================
-   HERO SLIDER (IMAGE BASED)
+   HERO SLIDER
 ================================ */
 .hero-slider {
     position: relative;
     height: 420px;
     overflow: hidden;
     border-bottom: 1px solid #1f1f1f;
-
-    /* ✅ Mobile swipe optimization */
-    touch-action: pan-y;
 }
 
 .slider-track {
@@ -81,13 +94,12 @@ body {
     height: 100%;
 }
 
-/* Individual slide */
 .slide {
     position: absolute;
     inset: 0;
     opacity: 0;
-    transform: scale(1.05);
-    transition: opacity 0.8s ease, transform 1s ease;
+    transform: scale(1.08);
+    transition: opacity 0.9s ease, transform 1.2s ease;
     background-size: cover;
     background-position: center;
 }
@@ -98,13 +110,12 @@ body {
     z-index: 1;
 }
 
-/* Dark overlay for readability */
 .slide-overlay {
     position: absolute;
     inset: 0;
     background: linear-gradient(
-        rgba(0, 0, 0, 0.65),
-        rgba(0, 0, 0, 0.85)
+        rgba(0, 0, 0, 0.55),
+        rgba(0, 0, 0, 0.9)
     );
     display: flex;
     flex-direction: column;
@@ -114,9 +125,8 @@ body {
     padding: 20px;
 }
 
-/* Slide text */
 .slide-overlay h2 {
-    font-size: 32px;
+    font-size: 34px;
     letter-spacing: 2px;
     margin-bottom: 14px;
 }
@@ -127,7 +137,6 @@ body {
     max-width: 720px;
 }
 
-/* Slider dots */
 .slider-dots {
     position: absolute;
     bottom: 24px;
@@ -143,14 +152,14 @@ body {
     height: 10px;
     border-radius: 50%;
     background-color: #444;
-    transition: background-color 0.3s ease;
+    transition: all 0.3s ease;
     cursor: pointer;
 }
 
 .dot.active {
-    background-color: #ffffff;
+    background-color: var(--accent);
+    box-shadow: 0 0 10px var(--accent);
 }
-
 
 /* ===============================
    MAIN CONTAINER
@@ -165,28 +174,22 @@ body {
    CARD LAYOUT
 ================================ */
 .card {
-    background: #0d0d0d;
-    border: 1px solid #1f1f1f;
-    border-radius: 12px;
-    padding: 30px;
+    border-radius: 14px;
+    padding: 32px;
     margin-bottom: 30px;
     animation: slideUp 0.5s ease-out;
 }
 
 @keyframes slideUp {
-    from {
-        opacity: 0;
-        transform: translateY(18px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
+    from { opacity: 0; transform: translateY(18px); }
+    to { opacity: 1; transform: translateY(0); }
 }
 
-/* Glow hover */
 .glow-on-hover:hover {
-    box-shadow: 0 0 28px rgba(255, 255, 255, 0.08);
+    box-shadow:
+        0 0 0 1px var(--border-soft),
+        0 0 28px var(--accent-soft),
+        0 20px 40px rgba(0,0,0,0.7);
 }
 
 /* ===============================
@@ -204,68 +207,75 @@ label {
     margin-top: 18px;
     margin-bottom: 6px;
     display: block;
-    color: #b3b3b3;
+    color: var(--text-dim);
 }
 
 input,
 textarea {
     width: 100%;
     padding: 12px 14px;
-    background-color: #000000;
-    border-radius: 6px;
+    background-color: rgba(0,0,0,0.6);
+    border-radius: 8px;
     border: 1px solid #1f1f1f;
     font-size: 14px;
     color: #ffffff;
-    transition: border 0.2s ease, box-shadow 0.2s ease;
+    transition: all 0.25s ease;
 }
 
-textarea {
-    min-height: 110px;
-}
+textarea { min-height: 110px; }
 
 input::placeholder,
 textarea::placeholder {
     color: #5f5f5f;
 }
 
-input:focus,
-textarea:focus {
+.glow-field:hover {
+    border-color: #333;
+}
+
+.glow-field:focus {
     outline: none;
-    border-color: #ffffff;
-    box-shadow: 0 0 0 1px #ffffff;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 1px var(--accent), 0 0 18px var(--accent-soft);
 }
 
 /* ===============================
-   ANALYZE BUTTON
+   GRADIENT BUTTON
 ================================ */
-.analyze-btn {
+.gradient-btn {
     margin-top: 28px;
     width: 100%;
     padding: 14px;
-    background-color: #ffffff;
+    background: linear-gradient(135deg, #ffffff, var(--accent));
     color: #000000;
     border: none;
-    border-radius: 6px;
+    border-radius: 10px;
     font-size: 15px;
     font-weight: 800;
     letter-spacing: 2px;
     cursor: pointer;
-    transition: all 0.25s ease;
+    transition: all 0.3s ease;
 }
 
-.analyze-btn:hover {
-    background-color: #000000;
-    color: #ffffff;
-    border: 1px solid #ffffff;
+.gradient-btn:hover {
     transform: translateY(-3px);
+    box-shadow: 0 0 24px var(--accent-soft);
+}
+
+.gradient-btn:active {
+    transform: scale(0.97);
+}
+
+.gradient-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
 }
 
 /* ===============================
    RESULT CARD
 ================================ */
-.hidden {
-    display: none;
-}
+.hidden { display: none; }
 
 .result-header {
     display: flex;
@@ -282,7 +292,6 @@ textarea:focus {
     border: 1px solid #ffffff;
 }
 
-/* Badge states */
 .badge.phishing {
     color: #ff3b3b;
     border-color: #ff3b3b;
@@ -322,7 +331,7 @@ textarea:focus {
 }
 
 /* ===============================
-   DETAILS CARD
+   DETAILS
 ================================ */
 .details-card h3 {
     margin-bottom: 16px;
@@ -330,9 +339,9 @@ textarea:focus {
 }
 
 pre {
-    background-color: #000000;
+    background-color: rgba(0,0,0,0.6);
     padding: 18px;
-    border-radius: 8px;
+    border-radius: 10px;
     font-size: 13px;
     max-height: 320px;
     overflow-y: auto;
@@ -341,7 +350,7 @@ pre {
 }
 
 /* ===============================
-   ABOUT SECTION
+   ABOUT & FOOTER
 ================================ */
 .about-section {
     padding: 70px 20px;
@@ -351,9 +360,7 @@ pre {
 .about-card {
     max-width: 900px;
     margin: 0 auto;
-    background: #0d0d0d;
-    border: 1px solid #1f1f1f;
-    border-radius: 12px;
+    border-radius: 14px;
     padding: 36px;
 }
 
@@ -364,17 +371,140 @@ pre {
 
 .about-card p {
     font-size: 14px;
-    color: #b3b3b3;
+    color: var(--text-dim);
     margin-bottom: 14px;
 }
 
-/* ===============================
-   FOOTER
-================================ */
 .footer {
     text-align: center;
     font-size: 12px;
     color: #777777;
     padding: 26px;
     border-top: 1px solid #1f1f1f;
+}
+
+/* ===============================
+   SCAN HISTORY
+================================ */
+.history-card h3 {
+    margin-bottom: 14px;
+    letter-spacing: 1px;
+}
+
+.history-list {
+    list-style: none;
+    padding: 0;
+}
+
+.history-list li {
+    padding: 10px 12px;
+    border-radius: 8px;
+    border: 1px solid #1f1f1f;
+    margin-bottom: 8px;
+    font-size: 13px;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    transition: all 0.2s ease;
+    background: rgba(0,0,0,0.35);
+}
+
+.history-list li:hover {
+    background: rgba(255,255,255,0.04);
+    box-shadow: 0 0 12px var(--accent-soft);
+    transform: translateX(2px);
+}
+
+.history-list .url {
+    color: #e0e0e0;
+    max-width: 60%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.history-list .meta {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.history-list .tag {
+    padding: 2px 8px;
+    border-radius: 12px;
+    font-size: 11px;
+    border: 1px solid;
+}
+
+.tag.phishing {
+    color: #ff3b3b;
+    border-color: #ff3b3b;
+}
+
+.tag.safe {
+    color: #00ff88;
+    border-color: #00ff88;
+}
+
+.history-list .time {
+    color: #777;
+    font-size: 11px;
+}
+
+.history-list .empty {
+    color: #777;
+    cursor: default;
+    border: none;
+    background: transparent;
+}
+
+/* ===============================
+   EXPLAINABILITY PANELS
+================================ */
+.explain-group {
+    margin-bottom: 14px;
+    border: 1px solid #1f1f1f;
+    border-radius: 10px;
+    overflow: hidden;
+    background: rgba(0,0,0,0.35);
+}
+
+.explain-toggle {
+    width: 100%;
+    background: transparent;
+    color: #ffffff;
+    border: none;
+    padding: 14px 16px;
+    text-align: left;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    position: relative;
+}
+
+.explain-toggle::after {
+    content: "▸";
+    position: absolute;
+    right: 16px;
+    transition: transform 0.25s ease;
+}
+
+.explain-group.open .explain-toggle::after {
+    transform: rotate(90deg);
+}
+
+.explain-body {
+    max-height: 0;
+    overflow: hidden;
+    padding: 0 16px;
+    font-size: 13px;
+    color: #d0d0d0;
+    line-height: 1.6;
+    transition: max-height 0.3s ease, padding 0.3s ease;
+}
+
+.explain-group.open .explain-body {
+    max-height: 400px;
+    padding: 12px 16px 16px;
 }
