@@ -2,11 +2,13 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8" />
-    <title>Realtime Phishing Detection</title>
+    <title>DEADLINK — Real-Time Phishing Detection</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <!-- SEO / Academic polish -->
-    <meta name="description" content="AI-powered realtime phishing detection using machine learning, live URL analysis, and brand intelligence." />
+    <meta
+        name="description"
+        content="DEADLINK is an AI-powered real-time phishing detection system using machine learning, live URL analysis, and brand intelligence."
+    />
 
     <link rel="stylesheet" href="style.css" />
 </head>
@@ -14,34 +16,80 @@
 <body>
 
 <!-- =========================
-     TOP NAV / HEADER
+     HEADER
 ========================= -->
 <header class="topbar">
     <div class="brand">
-        <span class="logo">🔐</span>
-        <span class="title">Realtime Phishing Detection</span>
-    </div>
-    <div class="subtitle">
-        AI-powered URL & Message Security Analysis
+        <img
+            src="Components/DeadLinklogo.png"
+            alt="DeadLink Logo"
+            class="logo-img"
+        />
+
+        <div class="brand-text">
+            <h1 class="brand-title">DEADLINK</h1>
+            <p class="tagline">Kill phishing before it clicks.</p>
+        </div>
     </div>
 </header>
 
 <!-- =========================
+     HERO / FEATURE SLIDER
+========================= -->
+<section class="hero-slider fade-in">
+
+    <div class="slider-track">
+
+        <div class="slide active">
+            <h2>Real-Time Threat Detection</h2>
+            <p>
+                Instantly analyze URLs and messages using machine learning
+                and live web intelligence.
+            </p>
+        </div>
+
+        <div class="slide">
+            <h2>Brand Impersonation Defense</h2>
+            <p>
+                Detect fake domains attempting to impersonate trusted brands
+                like Google, banks, and e-commerce platforms.
+            </p>
+        </div>
+
+        <div class="slide">
+            <h2>Live Webpage Behavior Analysis</h2>
+            <p>
+                DEADLINK inspects login forms, scripts, redirects,
+                and suspicious content in real time.
+            </p>
+        </div>
+
+    </div>
+
+    <div class="slider-dots">
+        <span class="dot active"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+    </div>
+
+</section>
+
+<!-- =========================
      MAIN CONTAINER
 ========================= -->
-<main class="container">
+<main class="container fade-in" id="scan">
 
     <!-- =========================
-         SCAN INPUT CARD
+         THREAT SCAN CARD
     ========================= -->
-    <section class="card scan-card">
-        <h2>Analyze URL</h2>
+    <section class="card scan-card glow-on-hover">
+        <h2>Threat Scan</h2>
 
-        <label for="url">Website URL</label>
+        <label for="url">Target URL</label>
         <input
             type="url"
             id="url"
-            placeholder="https://example.com"
+            placeholder="https://suspicious-site.com"
             autocomplete="off"
             spellcheck="false"
         />
@@ -54,19 +102,19 @@
         ></textarea>
 
         <button onclick="checkPhishing()" class="analyze-btn">
-            Analyze
+            ANALYZE THREAT
         </button>
 
         <p class="hint">
-            The system evaluates machine learning signals, live webpage behavior,
-            and brand impersonation indicators.
+            DEADLINK evaluates machine learning signals, live webpage behavior,
+            and brand impersonation indicators in real time.
         </p>
     </section>
 
     <!-- =========================
          RESULT SUMMARY
     ========================= -->
-    <section class="card result-card hidden" id="result-card">
+    <section class="card result-card hidden fade-in" id="result-card">
 
         <div class="result-header">
             <h2>Scan Result</h2>
@@ -94,8 +142,8 @@
     <!-- =========================
          DETAILED ANALYSIS
     ========================= -->
-    <section class="card details-card hidden" id="details-card">
-        <h3>Detailed Analysis</h3>
+    <section class="card details-card hidden fade-in" id="details-card">
+        <h3>Threat Intelligence Breakdown</h3>
         <pre id="explanation">
 Waiting for analysis…
         </pre>
@@ -104,12 +152,38 @@ Waiting for analysis…
 </main>
 
 <!-- =========================
+     ABOUT SECTION
+========================= -->
+<section class="about-section fade-in" id="about">
+
+    <div class="about-card">
+        <h2>About DEADLINK</h2>
+
+        <p>
+            DEADLINK is an educational cybersecurity project designed to
+            demonstrate real-time phishing detection using modern techniques
+            including machine learning, URL feature analysis, and live webpage inspection.
+        </p>
+
+        <p>
+            The system does not store scanned URLs or content.
+            All analysis is performed transiently for research and demonstration purposes.
+        </p>
+
+        <p class="tech-stack">
+            <strong>Tech Stack:</strong> Python, FastAPI, Scikit-learn, JavaScript,
+            HTML, CSS, and cloud-based deployment.
+        </p>
+    </div>
+
+</section>
+
+<!-- =========================
      FOOTER
 ========================= -->
 <footer class="footer">
     <p>
-        UI inspired by industry cybersecurity platforms.
-        Detection logic, models, and implementation are original.
+        DEADLINK © 2026 · Educational Cybersecurity Project · No data is stored
     </p>
 </footer>
 

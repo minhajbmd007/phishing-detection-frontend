@@ -9,37 +9,122 @@
 
 body {
     font-family: "Segoe UI", Roboto, Arial, sans-serif;
-    background-color: #f5f7fa;
-    color: #202124;
+    background-color: #000000;
+    color: #ffffff;
     line-height: 1.5;
+    animation: fadeIn 0.8s ease-in-out;
+}
+
+/* Fade-in animation */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
 /* ===============================
-   TOP BAR (HEADER)
+   HEADER
 ================================ */
 .topbar {
-    background-color: #202124;
-    color: #ffffff;
-    padding: 16px 24px;
-    border-bottom: 4px solid #1a73e8;
+    background-color: #000000;
+    padding: 22px 32px;
+    border-bottom: 1px solid #1f1f1f;
 }
 
 .topbar .brand {
     display: flex;
     align-items: center;
-    font-size: 20px;
-    font-weight: 600;
+    gap: 18px;
 }
 
-.topbar .logo {
-    font-size: 24px;
-    margin-right: 10px;
+/* Logo image */
+.logo-img {
+    width: 52px;
+    height: 52px;
+    object-fit: contain;
+    filter: drop-shadow(0 0 10px rgba(255, 165, 0, 0.25));
 }
 
-.topbar .subtitle {
-    font-size: 13px;
-    color: #cfd3dc;
+/* Brand text */
+.brand-title {
+    font-size: 22px;
+    letter-spacing: 3px;
+    font-weight: 800;
+}
+
+.tagline {
+    font-size: 12px;
+    color: #9a9a9a;
     margin-top: 4px;
+}
+
+/* ===============================
+   HERO SLIDER
+================================ */
+.hero-slider {
+    position: relative;
+    padding: 80px 20px 60px;
+    border-bottom: 1px solid #1f1f1f;
+    overflow: hidden;
+}
+
+.slider-track {
+    max-width: 900px;
+    margin: 0 auto;
+    position: relative;
+}
+
+.slide {
+    opacity: 0;
+    transform: translateX(40px);
+    transition: all 0.6s ease;
+    position: absolute;
+    width: 100%;
+    text-align: center;
+}
+
+.slide.active {
+    opacity: 1;
+    transform: translateX(0);
+    position: relative;
+}
+
+.slide h2 {
+    font-size: 28px;
+    letter-spacing: 2px;
+    margin-bottom: 14px;
+}
+
+.slide p {
+    font-size: 15px;
+    color: #b3b3b3;
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+/* Slider dots */
+.slider-dots {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 26px;
+}
+
+.dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background-color: #333;
+    transition: background-color 0.3s ease;
+}
+
+.dot.active {
+    background-color: #ffffff;
 }
 
 /* ===============================
@@ -47,74 +132,116 @@ body {
 ================================ */
 .container {
     max-width: 900px;
-    margin: 40px auto;
-    padding: 0 16px;
+    margin: 56px auto;
+    padding: 0 20px;
 }
 
 /* ===============================
    CARD LAYOUT
 ================================ */
 .card {
-    background: #ffffff;
-    border-radius: 8px;
-    padding: 24px;
-    margin-bottom: 24px;
-    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+    background: #0d0d0d;
+    border: 1px solid #1f1f1f;
+    border-radius: 12px;
+    padding: 30px;
+    margin-bottom: 30px;
+    animation: slideUp 0.5s ease-out;
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Glow hover effect */
+.glow-on-hover:hover {
+    box-shadow: 0 0 24px rgba(255, 255, 255, 0.08);
 }
 
 /* ===============================
    SCAN CARD
 ================================ */
 .scan-card h2 {
-    margin-bottom: 16px;
+    margin-bottom: 22px;
+    font-size: 20px;
+    letter-spacing: 1px;
 }
 
 label {
     font-weight: 600;
-    font-size: 14px;
-    display: block;
-    margin-top: 16px;
+    font-size: 13px;
+    margin-top: 18px;
     margin-bottom: 6px;
+    display: block;
+    color: #b3b3b3;
 }
 
 input,
 textarea {
     width: 100%;
-    padding: 10px 12px;
-    border-radius: 4px;
-    border: 1px solid #cfd3dc;
+    padding: 12px 14px;
+    background-color: #000000;
+    border-radius: 6px;
+    border: 1px solid #1f1f1f;
     font-size: 14px;
+    color: #ffffff;
+    transition: border 0.2s ease, box-shadow 0.2s ease;
 }
 
 textarea {
-    min-height: 100px;
-    resize: vertical;
+    min-height: 110px;
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: #5f5f5f;
 }
 
 input:focus,
 textarea:focus {
     outline: none;
-    border-color: #1a73e8;
+    border-color: #ffffff;
+    box-shadow: 0 0 0 1px #ffffff;
 }
 
 /* ===============================
-   BUTTON
+   ANALYZE BUTTON
 ================================ */
-button {
-    margin-top: 20px;
+.analyze-btn {
+    margin-top: 28px;
     width: 100%;
-    padding: 12px;
-    background-color: #1a73e8;
-    color: #ffffff;
+    padding: 14px;
+    background-color: #ffffff;
+    color: #000000;
     border: none;
-    border-radius: 4px;
-    font-size: 16px;
-    font-weight: 600;
+    border-radius: 6px;
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: 2px;
     cursor: pointer;
+    transition: all 0.25s ease;
 }
 
-button:hover {
-    background-color: #1557b0;
+.analyze-btn:hover {
+    background-color: #000000;
+    color: #ffffff;
+    border: 1px solid #ffffff;
+    transform: translateY(-3px);
+}
+
+/* ===============================
+   HINT TEXT
+================================ */
+.hint {
+    margin-top: 14px;
+    font-size: 12px;
+    color: #777777;
 }
 
 /* ===============================
@@ -131,81 +258,103 @@ button:hover {
 }
 
 .badge {
-    padding: 6px 14px;
+    padding: 6px 18px;
     border-radius: 20px;
     font-weight: 700;
-    font-size: 13px;
-    color: #ffffff;
+    font-size: 12px;
+    letter-spacing: 1px;
+    border: 1px solid #ffffff;
 }
 
-/* Badge colors (set via JS) */
+/* Badge states */
 .badge.phishing {
-    background-color: #d93025;
+    color: #ff3b3b;
+    border-color: #ff3b3b;
 }
 
 .badge.legitimate {
-    background-color: #188038;
+    color: #00ff88;
+    border-color: #00ff88;
 }
 
-.badge.suspicious {
-    background-color: #f9ab00;
-    color: #202124;
+.badge.scanning {
+    animation: pulse 1.2s infinite;
 }
 
-/* ===============================
-   RISK SUMMARY
-================================ */
-.risk-summary {
-    display: flex;
-    justify-content: space-between;
-    margin-top: 20px;
-}
-
-.risk-summary .label {
-    display: block;
-    font-size: 12px;
-    color: #5f6368;
-}
-
-.risk-score,
-.risk-level {
-    font-size: 18px;
-    font-weight: 600;
+@keyframes pulse {
+    0% { opacity: 0.4; }
+    50% { opacity: 1; }
+    100% { opacity: 0.4; }
 }
 
 /* ===============================
    RISK BAR
 ================================ */
 .risk-bar {
-    margin-top: 16px;
-    height: 12px;
+    margin-top: 18px;
+    height: 6px;
     width: 100%;
-    background-color: #e0e0e0;
-    border-radius: 6px;
-    overflow: hidden;
+    background-color: #1f1f1f;
+    border-radius: 3px;
 }
 
 #risk-fill {
     height: 100%;
     width: 0%;
-    background-color: #d93025;
-    transition: width 0.4s ease, background-color 0.4s ease;
+    background-color: #ff3b3b;
+    transition: width 0.6s ease, background-color 0.6s ease;
 }
 
 /* ===============================
    DETAILS CARD
 ================================ */
 .details-card h3 {
-    margin-bottom: 12px;
+    margin-bottom: 16px;
+    letter-spacing: 1px;
 }
 
 pre {
-    background-color: #f1f3f4;
-    padding: 16px;
-    border-radius: 6px;
+    background-color: #000000;
+    padding: 18px;
+    border-radius: 8px;
     font-size: 13px;
-    max-height: 300px;
+    max-height: 320px;
     overflow-y: auto;
+    color: #e5e5e5;
+    border: 1px solid #1f1f1f;
+}
+
+/* ===============================
+   ABOUT SECTION
+================================ */
+.about-section {
+    padding: 70px 20px;
+    border-top: 1px solid #1f1f1f;
+}
+
+.about-card {
+    max-width: 900px;
+    margin: 0 auto;
+    background: #0d0d0d;
+    border: 1px solid #1f1f1f;
+    border-radius: 12px;
+    padding: 36px;
+}
+
+.about-card h2 {
+    margin-bottom: 18px;
+    letter-spacing: 2px;
+}
+
+.about-card p {
+    font-size: 14px;
+    color: #b3b3b3;
+    margin-bottom: 14px;
+}
+
+.tech-stack {
+    margin-top: 16px;
+    color: #ffffff;
 }
 
 /* ===============================
@@ -214,7 +363,7 @@ pre {
 .footer {
     text-align: center;
     font-size: 12px;
-    color: #5f6368;
-    padding: 20px;
-    margin-top: 40px;
+    color: #777777;
+    padding: 26px;
+    border-top: 1px solid #1f1f1f;
 }
