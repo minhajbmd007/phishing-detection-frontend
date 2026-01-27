@@ -1,0 +1,50 @@
+<svg width="1200" height="700" viewBox="0 0 1200 700" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <style>
+      .bg { fill: #f6f8fb; }
+      .dark { fill: #1f2937; }
+      .accent { fill: #ff9f1a; }
+      .soft { fill: #e5e7eb; }
+      .muted { fill: #9ca3af; }
+      .stroke { stroke: #1f2937; stroke-width: 4; fill: none; }
+    </style>
+  </defs>
+
+  <!-- Background -->
+  <rect class="bg" width="1200" height="700" rx="24"></rect>
+
+  <!-- Laptop -->
+  <rect x="400" y="360" width="400" height="220" rx="20" class="dark"></rect>
+  <rect x="440" y="390" width="320" height="160" rx="12" fill="#ffffff"></rect>
+
+  <!-- Fake login fields -->
+  <rect x="470" y="420" width="260" height="28" rx="6" class="soft"></rect>
+  <rect x="470" y="460" width="260" height="28" rx="6" class="soft"></rect>
+  <circle cx="720" cy="475" r="6" class="muted"></circle>
+
+  <!-- Hook (phishing) -->
+  <path d="M600 200 C 600 280, 760 260, 760 340" class="stroke"></path>
+  <path d="M760 340 C 760 380, 720 380, 720 350" class="stroke"></path>
+  <circle cx="600" cy="200" r="10" class="accent"></circle>
+
+  <!-- Attacker -->
+  <circle cx="860" cy="180" r="36" class="dark"></circle>
+  <rect x="820" y="220" width="80" height="110" rx="16" class="dark"></rect>
+  <rect x="810" y="330" width="100" height="20" rx="10" class="accent"></rect>
+
+  <!-- Fishing rod -->
+  <line x1="860" y1="240" x2="600" y2="200" class="stroke"></line>
+
+  <!-- Victim -->
+  <circle cx="320" cy="330" r="32" fill="#374151"></circle>
+  <rect x="290" y="360" width="60" height="90" rx="14" fill="#374151"></rect>
+  <rect x="270" y="450" width="100" height="20" rx="10" class="muted"></rect>
+
+  <!-- Credit card -->
+  <rect x="300" y="400" width="80" height="50" rx="8" class="accent"></rect>
+  <rect x="310" y="415" width="40" height="8" rx="4" fill="#fff"></rect>
+
+  <!-- Decorative waves -->
+  <path d="M200 620 Q 300 600, 400 620 T 600 620 T 800 620" stroke="#ff9f1a" stroke-width="4" fill="none" stroke-dasharray="8 8"></path>
+
+</svg>

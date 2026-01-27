@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>DEADLINK — Threat Scan</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+        name="description"
+        content="Analyze URLs and messages for phishing risk using DEADLINK real-time AI detection."
+    />
+
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body class="scan-page">
+
+<!-- =========================
+     TOP NAVIGATION
+     ========================= -->
+<header class="topbar glass">
+    <div class="brand">
+        <img src="Components/deadlink-logo.svg" alt="DeadLink Logo" class="logo-img" />
+        <div class="brand-text">
+            <h1 class="brand-title">DEADLINK</h1>
+            <p class="tagline">Kill phishing before it clicks.</p>
+        </div>
+
+        <nav style="margin-left:auto;">
+            <a href="index.html">
+                <img src="Components/home.svg" alt="Home" class="nav-opt">
+            </a>
+        </nav>
+    </div>
+</header>
+
+<!-- =========================
+     PAGE HEADER (SINGLE SOURCE OF TRUTH)
+     ========================= -->
+<section class="scan-header">
+    <h1>Analyze a Link or Message</h1>
+    <p>
+        DEADLINK evaluates machine learning signals, live webpage behavior,
+        and brand impersonation indicators in real time.
+    </p>
+</section>
+
+<!-- =========================
+     MAIN TOOL AREA
+     ========================= -->
+<main class="container">
+
+    <!-- Scan Card -->
+    <section class="card glass scan-card">
+        <h2>Threat Scan</h2>
+
+        <label for="url">Target URL</label>
+        <input
+            type="url"
+            id="url"
+            placeholder="example.com"
+            autocomplete="off"
+            spellcheck="false"
+        />
+
+        <label for="text">Message / Email Content (optional)</label>
+        <textarea
+            id="text"
+            rows="4"
+            placeholder="Paste email, SMS, or message content here"
+        ></textarea>
+
+        <button onclick="checkPhishing()" class="gradient-btn">
+            ANALYZE THREAT
+        </button>
+
+        <p class="hint">
+            DEADLINK evaluates machine learning signals, live webpage behavior,
+            and brand impersonation indicators in real time.
+        </p>
+    </section>
+
+    <!-- Recent Scans -->
+    <section class="card glass history-card">
+        <h3>Recent Scans</h3>
+        <ul id="history-list" class="history-list">
+            <li class="empty">No scans yet</li>
+        </ul>
+    </section>
+
+    <!-- Result -->
+    <section class="card glass result-card hidden" id="result-card">
+        <div class="result-header">
+            <h2>Scan Result</h2>
+            <span id="decision-badge" class="badge">—</span>
+        </div>
+
+        <div class="risk-bar">
+            <div id="risk-fill"></div>
+        </div>
+
+        <div class="result-actions">
+            <button id="copy-btn" class="mini-btn">Copy Result</button>
+            <button id="pdf-btn" class="mini-btn">Export PDF</button>
+        </div>
+    </section>
+
+    <!-- Explainable AI -->
+    <section class="card glass details-card hidden" id="details-card">
+        <h3>Threat Intelligence Breakdown</h3>
+
+        <div class="explain-group">
+            <button class="explain-toggle">URL Features</button>
+            <div class="explain-body" id="explain-url"></div>
+        </div>
+
+        <div class="explain-group">
+            <button class="explain-toggle">Brand Impersonation</button>
+            <div class="explain-body" id="explain-brand"></div>
+        </div>
+
+        <div class="explain-group">
+            <button class="explain-toggle">Page Behavior</button>
+            <div class="explain-body" id="explain-page"></div>
+        </div>
+
+        <div class="explain-group">
+            <button class="explain-toggle">Final Verdict Logic</button>
+            <div class="explain-body" id="explain-final"></div>
+        </div>
+    </section>
+
+</main>
+
+<!-- =========================
+     ABOUT
+     ========================= -->
+<section class="about-section">
+    <div class="cf-section-inner">
+        <h2>About DEADLINK</h2>
+        <p>
+            DEADLINK is an educational cybersecurity project designed to
+            demonstrate real-time phishing detection using modern techniques.
+        </p>
+        <p>
+            No scanned URLs or message content are stored.
+            All analysis is performed transiently.
+        </p>
+        <p>
+            <strong>Tech Stack:</strong>
+            Python, FastAPI, Scikit-learn, JavaScript, HTML, CSS
+        </p>
+    </div>
+</section>
+
+<footer class="footer">
+    <p>DEADLINK © 2026 · Educational Cybersecurity Project · No data is stored</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

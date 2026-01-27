@@ -3,11 +3,11 @@
 <head>
     <meta charset="UTF-8" />
     <title>DEADLINK — Real-Time Phishing Detection</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
         name="description"
-        content="DEADLINK is an AI-powered real-time phishing detection system using machine learning, live URL analysis, and brand intelligence."
+        content="DEADLINK is an AI-powered real-time phishing detection and awareness platform."
     />
 
     <link rel="stylesheet" href="style.css" />
@@ -15,9 +15,16 @@
 
 <body>
 
-<header class="topbar glass">
+<!-- =========================
+     TOP NAVIGATION
+     ========================= -->
+<header class="topbar">
     <div class="brand">
-        <img src="Components/DeadLinklogo.png" alt="DeadLink Logo" class="logo-img" />
+        <img
+            src="Components/deadlink-logo.svg"
+            alt="DeadLink Logo"
+            class="logo-img"
+        />
         <div class="brand-text">
             <h1 class="brand-title">DEADLINK</h1>
             <p class="tagline">Kill phishing before it clicks.</p>
@@ -25,162 +32,269 @@
     </div>
 </header>
 
-<section class="hero-slider parallax">
-    <div class="slider-track">
-        <div class="slide active" data-depth="0.15" style="background-image: url('Components/slide1.png');">
-            <div class="slide-overlay">
-                <h2>Real-Time Threat Detection</h2>
-                <p>Instantly analyze URLs and messages using machine learning and live web intelligence.</p>
-            </div>
-        </div>
+<!-- =========================
+     HERO SECTION
+     ========================= -->
+<section class="home-hero">
+    <div class="home-hero-content">
+        <h1>Real-Time Phishing Detection</h1>
 
-        <div class="slide" data-depth="0.15" style="background-image: url('Components/slide2.png');">
-            <div class="slide-overlay">
-                <h2>Brand Impersonation Defense</h2>
-                <p>Detect fake domains impersonating trusted brands such as Google, banks, and e-commerce platforms.</p>
-            </div>
-        </div>
+        <p>
+            Detect malicious links, brand impersonation,
+            and fake login pages using AI-powered intelligence.
+        </p>
 
-        <div class="slide" data-depth="0.15" style="background-image: url('Components/slide3.png');">
-            <div class="slide-overlay">
-                <h2>Live Webpage Behavior Analysis</h2>
-                <p>Inspect login forms, scripts, redirects, and suspicious webpage behavior in real time.</p>
-            </div>
-        </div>
-    </div>
-
-    <div class="slider-dots">
-        <span class="dot active"></span>
-        <span class="dot"></span>
-        <span class="dot"></span>
+        <a href="scan.html" class="gradient-btn">
+            Start Scanning
+        </a>
     </div>
 </section>
 
-<main class="container fade-in" id="scan">
+<!-- =========================
+     HOW IT WORKS
+     ========================= -->
+<section class="cf-section">
+    <div class="cf-section-inner">
 
-    <section class="card glass scan-card glow-on-hover">
-        <h2>Threat Scan</h2>
+        <h2>How DEADLINK Works</h2>
+        <p class="cf-intro">
+            DEADLINK analyzes suspicious links and messages in real time using
+            machine learning, URL intelligence, and behavioral signals.
+        </p>
 
-        <label for="url">Target URL</label>
-        <input
-            type="url"
-            id="url"
-            placeholder="example.com"
-            autocomplete="off"
-            spellcheck="false"
-            class="glow-field"
+        <div class="cf-grid">
+            <div class="cf-card">
+                <span class="cf-step">1</span>
+                <h3>Submit a Link or Message</h3>
+                <p>
+                    Paste a URL, email, or SMS message you believe may be malicious.
+                </p>
+            </div>
+
+            <div class="cf-card">
+                <span class="cf-step">2</span>
+                <h3>Real-Time Threat Analysis</h3>
+                <p>
+                    We analyze URL structure, brand impersonation,
+                    and webpage behavior.
+                </p>
+            </div>
+
+            <div class="cf-card">
+                <span class="cf-step">3</span>
+                <h3>Instant Risk Verdict</h3>
+                <p>
+                    Receive a clear phishing verdict with an explainable risk score.
+                </p>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- =========================
+     WHY DEADLINK
+     ========================= -->
+<section class="cf-section">
+    <div class="cf-section-inner">
+
+        <h2>Why DEADLINK?</h2>
+        <p class="cf-intro">
+            DEADLINK is designed for education, research, and real-world phishing
+            awareness — without compromising user privacy.
+        </p>
+
+        <div class="cf-grid">
+            <div class="cf-card">
+                <h3>No Data Storage</h3>
+                <p>
+                    Scanned URLs and messages are never stored or logged.
+                </p>
+            </div>
+
+            <div class="cf-card">
+                <h3>Explainable AI</h3>
+                <p>
+                    Every phishing verdict includes a transparent breakdown
+                    of contributing risk factors.
+                </p>
+            </div>
+
+            <div class="cf-card">
+                <h3>Built for Learning</h3>
+                <p>
+                    Designed as an academic project to demonstrate modern
+                    phishing detection techniques.
+                </p>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- =========================
+     PHISHING KNOWLEDGE BASE
+     ========================= -->
+<section class="cf-section">
+    <div class="cf-section-inner">
+
+        <h2>What Is a Phishing Attack?</h2>
+        <p class="cf-intro">
+            Phishing is a social engineering attack where attackers impersonate
+            trusted entities to trick users into revealing sensitive information
+            such as passwords, banking details, or login credentials.
+        </p>
+
+        <img
+            src="Components/phishing-flow-diagram.png"
+            alt="Phishing attack flow diagram"
+            class="cf-diagram"
         />
 
-        <label for="text">Message / Email Content (optional)</label>
-        <textarea
-            id="text"
-            rows="4"
-            placeholder="Paste email, SMS, or message content here"
-            class="glow-field"
-        ></textarea>
-
-        <button onclick="checkPhishing()" class="analyze-btn gradient-btn">
-            ANALYZE THREAT
-        </button>
-
-        <p class="hint">
-            DEADLINK evaluates machine learning signals, live webpage behavior,
-            and brand impersonation indicators in real time.
-        </p>
-    </section>
-
-    <section class="card glass history-card">
-        <h3>Recent Scans</h3>
-        <ul id="history-list" class="history-list">
-            <li class="empty">No scans yet</li>
-        </ul>
-    </section>
-
-    <section class="card glass result-card hidden fade-in" id="result-card">
-        <div class="result-header">
-            <h2>Scan Result</h2>
-            <span id="decision-badge" class="badge">—</span>
-        </div>
-
-        <div class="risk-summary">
-            <div class="risk-score">
-                <span class="label">Final Risk Score</span>
-                <span
-                    id="final-risk"
-                    title="Computed from URL structure, brand impersonation signals, and live webpage behavior."
-                >0.00</span>
-            </div>
-
-            <div class="risk-level">
-                <span class="label">Risk Level</span>
-                <span id="risk-level">—</span>
-            </div>
-        </div>
-
-        <div class="risk-bar">
-            <div id="risk-fill"></div>
-        </div>
-
-        <!-- Power tools -->
-        <div class="result-actions">
-            <button id="copy-btn" class="mini-btn">Copy Result</button>
-            <button id="pdf-btn" class="mini-btn">Export PDF</button>
-        </div>
-    </section>
-
-    <!-- Explainable Analysis -->
-    <section class="card glass details-card hidden fade-in" id="details-card">
-        <h3>Threat Intelligence Breakdown</h3>
-
-        <div class="explain-group">
-            <button class="explain-toggle">URL Features</button>
-            <div class="explain-body" id="explain-url"></div>
-        </div>
-
-        <div class="explain-group">
-            <button class="explain-toggle">Brand Impersonation</button>
-            <div class="explain-body" id="explain-brand"></div>
-        </div>
-
-        <div class="explain-group">
-            <button class="explain-toggle">Page Behavior</button>
-            <div class="explain-body" id="explain-page"></div>
-        </div>
-
-        <div class="explain-group">
-            <button class="explain-toggle">Final Verdict Logic</button>
-            <div class="explain-body" id="explain-final"></div>
-        </div>
-    </section>
-
-</main>
-
-<section class="about-section fade-in" id="about">
-    <div class="about-card glass">
-        <h2>About DEADLINK</h2>
-
-        <p>
-            DEADLINK is an educational cybersecurity project designed to
-            demonstrate real-time phishing detection using modern techniques
-            including machine learning, URL feature analysis, and live webpage inspection.
+        <p class="cf-note">
+            Phishing attacks often exploit urgency, fear, or trust to
+            manipulate victims into taking immediate action.
         </p>
 
-        <p>
-            The system does not store scanned URLs or content.
-            All analysis is performed transiently for research and demonstration purposes.
-        </p>
-
-        <p class="tech-stack">
-            <strong>Tech Stack:</strong> Python, FastAPI, Scikit-learn,
-            JavaScript, HTML, CSS, and cloud deployment.
-        </p>
     </div>
 </section>
 
-<footer class="footer glass">
-    <p>DEADLINK © 2026 · Educational Cybersecurity Project · No data is stored</p>
+<!-- =========================
+     MULTI-CHANNEL PHISHING
+     ========================= -->
+<section class="cf-section">
+    <div class="cf-section-inner">
+
+        <h2>Phishing Across Multiple Channels</h2>
+        <p class="cf-intro">
+            Modern phishing campaigns operate across multiple communication
+            channels simultaneously to increase success rates.
+        </p>
+
+        <div class="cf-grid">
+            <div class="cf-card">
+                <h3>Email Phishing</h3>
+                <p>Malicious emails that impersonate legitimate services.</p>
+            </div>
+
+            <div class="cf-card">
+                <h3>SMS & Messaging</h3>
+                <p>Phishing links sent via SMS, WhatsApp, or chat applications.</p>
+            </div>
+
+            <div class="cf-card">
+                <h3>Phone Calls</h3>
+                <p>Attackers posing as support agents or officials.</p>
+            </div>
+
+            <div class="cf-card">
+                <h3>Social Media</h3>
+                <p>Fake profiles distributing malicious links via direct messages.</p>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- =========================
+     PHISHING TYPES
+     ========================= -->
+<section class="cf-section">
+    <div class="cf-section-inner">
+
+        <h2>Common Types of Phishing Attacks</h2>
+
+        <div class="cf-grid">
+            <div class="cf-card">
+                <h3>Spear Phishing</h3>
+                <p>Highly targeted attacks using personalized victim information.</p>
+            </div>
+
+            <div class="cf-card">
+                <h3>Clone Phishing</h3>
+                <p>Legitimate emails copied and modified with malicious content.</p>
+            </div>
+
+            <div class="cf-card">
+                <h3>Whaling</h3>
+                <p>Phishing attacks aimed at executives or privileged users.</p>
+            </div>
+
+            <div class="cf-card">
+                <h3>Website Forgery</h3>
+                <p>Fake websites designed to steal login credentials.</p>
+            </div>
+
+            <div class="cf-card">
+                <h3>Account Deactivation Scams</h3>
+                <p>Urgent messages claiming accounts will be disabled.</p>
+            </div>
+
+            <div class="cf-card">
+                <h3>Advance-Fee Scams</h3>
+                <p>Promises of large rewards in exchange for upfront payments.</p>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- =========================
+     HOW DEADLINK HELPS
+     ========================= -->
+<section class="cf-section">
+    <div class="cf-section-inner">
+
+        <h2>How DEADLINK Helps Defend Against Phishing</h2>
+        <p class="cf-intro">
+            DEADLINK combines machine learning, behavioral analysis,
+            and explainable AI to detect phishing threats before damage occurs.
+        </p>
+
+        <div class="cf-grid">
+            <div class="cf-card">
+                <h3>Real-Time Detection</h3>
+                <p>Analyze threats instantly before users interact with them.</p>
+            </div>
+
+            <div class="cf-card">
+                <h3>Transparent Risk Scoring</h3>
+                <p>Understand why a link is flagged — not just that it is.</p>
+            </div>
+
+            <div class="cf-card">
+                <h3>Privacy-First Design</h3>
+                <p>No user data or scan history is stored.</p>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- =========================
+     FINAL CTA
+     ========================= -->
+<section class="cf-section">
+    <div class="cf-section-inner" style="text-align:center;">
+        <h2>Start Detecting Phishing in Seconds</h2>
+        <p class="cf-intro" style="margin-left:auto; margin-right:auto;">
+            Paste a suspicious link or message and receive an instant,
+            explainable phishing risk verdict.
+        </p>
+
+        <a href="scan.html" class="gradient-btn">
+            Go to Threat Scan
+        </a>
+    </div>
+</section>
+
+
+<!-- =========================
+     FOOTER
+     ========================= -->
+<footer class="footer">
+    <p>DEADLINK © 2026 · Educational Cybersecurity Project</p>
 </footer>
 
-<script src="script.js"></script>
 </body>
 </html>
